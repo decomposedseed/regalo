@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un regalo para ti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Newsreader:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--night:#1B1240;--deep:#2A1B5C;--rose:#F2708F;--rose2:#D9506F;--gold:#F4C873;--paper:#FFF4E6;--ink:#2A1B4D;--lilac:#8E7CF0;
+--display:'Bricolage Grotesque','Trebuchet MS',sans-serif;--serif:'Newsreader',Georgia,serif}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{background:var(--night);color:var(--paper);font-family:var(--serif);font-size:1.15rem;line-height:1.6;overflow-x:hidden;
+background-image:radial-gradient(60% 50% at 18% 0%,rgba(142,124,240,.45),transparent 70%),radial-gradient(55% 45% at 85% 0%,rgba(242,112,143,.38),transparent 70%),radial-gradient(70% 40% at 50% 110%,rgba(244,200,115,.22),transparent 70%);background-attachment:fixed}
+main{max-width:860px;margin:0 auto;padding:clamp(1.5rem,5vw,3rem) 1.25rem 4rem;display:grid;justify-items:center;text-align:center}
+h1,h2{font-family:var(--display);font-weight:800;line-height:1.05;letter-spacing:-.02em}
+h1{font-size:clamp(2.4rem,9vw,4.2rem);margin:2.2rem 0 .6rem}
+.sub{max-width:30ch;color:#E5D9F7}
+button,.btn{font-family:var(--display);font-weight:600;font-size:1.05rem;background:var(--gold);color:var(--ink);border:0;border-radius:99px;padding:.9rem 1.8rem;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .2s}
+button:hover,.btn:hover{transform:scale(1.05)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+/* sobre */
+.intro{display:grid;justify-items:center;transition:opacity .8s,transform .8s}
+.intro.gone{opacity:0;transform:translateY(30px);pointer-events:none;position:absolute}
+.env{position:relative;width:min(78vw,340px);aspect-ratio:3/2;background:var(--rose);border-radius:10px;margin-top:3rem;box-shadow:0 30px 60px rgba(0,0,0,.45);animation:float 3.5s ease-in-out infinite}
+.env::before{content:"";position:absolute;inset:0;background:var(--rose2);border-radius:10px;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.flap{position:absolute;inset:0 0 auto 0;height:62%;background:#F78AA3;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s;z-index:2;border-radius:10px 10px 0 0}
+.seal{position:absolute;left:50%;top:48%;width:46px;height:46px;margin:-23px;border-radius:50%;background:var(--gold);z-index:3;display:grid;place-items:center;color:var(--rose2);font-size:1.3rem;transition:opacity .4s}
+.opening .flap{transform:rotateX(180deg)}
+.opening .seal{opacity:0}
+.opening .env{animation:none}
+@keyframes float{50%{transform:translateY(-10px) rotate(-1deg)}}
+/* revelado */
+.reveal{display:none;justify-items:center;width:100%}
+.reveal.show{display:grid;animation:rise 1s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.96)}}
+.reveal .sub{margin-bottom:2rem}
+.ticket{display:grid;grid-template-columns:1fr 150px;width:100%;max-width:760px;background:var(--paper);color:var(--ink);border-radius:22px;text-align:left;box-shadow:0 40px 80px rgba(0,0,0,.5);position:relative;overflow:hidden;
+-webkit-mask:radial-gradient(circle 14px at calc(100% - 150px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 14px at calc(100% - 150px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+mask:radial-gradient(circle 14px at calc(100% - 150px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 14px at calc(100% - 150px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.ticket .main{padding:2rem 2rem 2rem 2.2rem;background:linear-gradient(135deg,transparent 60%,rgba(244,200,115,.35))}
+.pre{font-family:var(--display);font-weight:600;color:var(--rose2);font-size:1rem}
+.ticket h2{font-size:clamp(1.9rem,6vw,3rem);margin:.2rem 0 1.2rem;color:var(--deep)}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1.5rem}
+dt{font-size:.9rem;color:#7a6a9c}
+dd{font-family:var(--display);font-weight:600;font-size:1.1rem;line-height:1.25}
+.stub{border-left:2px dashed #cdbfe6;background:var(--lilac);color:#fff;display:grid;place-content:center;text-align:center;padding:1rem;font-family:var(--display)}
+.stub b{font-size:3.6rem;line-height:1;font-weight:800}
+.stub span{font-weight:600}
+.msg{max-width:36ch;font-style:italic;font-size:clamp(1.3rem,4vw,1.7rem);margin:3rem 0 .6rem;line-height:1.45}
+.from{font-family:var(--display);font-weight:600;color:var(--gold);margin-bottom:2.5rem}
+.count{display:flex;gap:.8rem;margin:0 0 2.5rem;justify-content:center}
+.count div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:.8rem 0;width:78px;font-family:var(--display)}
+.count b{display:block;font-size:2rem;line-height:1.1}
+.count small{font-size:.85rem;color:#E5D9F7}
+.count-t{font-family:var(--display);font-weight:600;margin-bottom:.8rem}
+@media(max-width:560px){
+.ticket{grid-template-columns:1fr;-webkit-mask:none;mask:none}
+.ticket .main{padding:1.6rem}
+.stub{border-left:0;border-top:2px dashed #cdbfe6;grid-auto-flow:column;gap:1rem;padding:.9rem}
+.stub b{font-size:2.4rem}
+.count div{width:68px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <section class="intro" id="intro">
+    <h1 id="saludo">Tienes un regalo</h1>
+    <p class="sub">Llegó por correo muy muy rápido. Ábrelo con cuidado.</p>
+    <div class="env" aria-hidden="true"><div class="flap"></div><div class="seal">♥</div></div>
+    <button id="abrir" style="margin-top:3rem">Abrir mi regalo</button>
+  </section>
+
+  <section class="reveal" id="reveal">
+    <h1 id="titulo">Nos vamos de concierto</h1>
+    <p class="sub">Estas entradas son para ti.</p>
+
+    <article class="ticket">
+      <div class="main">
+        <p class="pre">Entrada doble</p>
+        <h2 id="artista"></h2>
+        <dl>
+          <div><dt>Cuándo</dt><dd id="fecha"></dd></div>
+          <div><dt>A qué hora</dt><dd id="hora"></dd></div>
+          <div><dt>Dónde</dt><dd id="lugar"></dd></div>
+          <div><dt>Ciudad</dt><dd id="ciudad"></dd></div>
+        </dl>
+      </div>
+      <div class="stub"><b id="cant">2</b><span>entradas</span></div>
+    </article>
+
+    <p class="msg" id="mensaje"></p>
+    <p class="from" id="firma"></p>
+
+    <p class="count-t" id="cuentaTxt">Faltan</p>
+    <div class="count" id="cuenta" aria-live="polite">
+      <div><b id="d">0</b><small>días</small></div>
+      <div><b id="h">0</b><small>horas</small></div>
+      <div><b id="m">0</b><small>minutos</small></div>
+    </div>
+    <a class="btn" id="descarga" href="#" hidden download>Descargar mis entradas</a>
+  </section>
+</main>
+
+<script>
+/* ✏️ EDITA SOLO ESTA PARTE ✏️ */
+const CONFIG = {
+  nombreMama: "Mamá",
+  firma: "Con todo mi cariño, tu hijo",
+  artista: "Nombre del artista",
+  fecha: "2027-03-20T21:00:00",      // año-mes-díaTHH:MM:SS
+  lugar: "Nombre del recinto",
+  ciudad: "Santiago",
+  cantidad: 2,
+  mensaje: "Aunque estoy lejos, quería que esta noche la vivieras cantando fuerte. Gracias por todo. Te quiero.",
+  archivoEntradas: ""                // ej: "entradas.pdf" (súbelo al repositorio). Déjalo vacío si no hay.
+};
+/* ------------------------------ */
+
+const $ = id => document.getElementById(id);
+const f = new Date(CONFIG.fecha);
+$('saludo').textContent = CONFIG.nombreMama + ", tienes un regalo";
+$('artista').textContent = CONFIG.artista;
+$('fecha').textContent = f.toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+$('hora').textContent = f.toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'}) + " hrs";
+$('lugar').textContent = CONFIG.lugar;
+$('ciudad').textContent = CONFIG.ciudad;
+$('cant').textContent = CONFIG.cantidad;
+$('mensaje').textContent = "“" + CONFIG.mensaje + "”";
+$('firma').textContent = CONFIG.firma;
+if (CONFIG.archivoEntradas){const a=$('descarga');a.href=CONFIG.archivoEntradas;a.hidden=false}
+
+function tick(){
+  const ms = f - new Date();
+  if (ms <= 0){ $('cuenta').hidden = true; $('cuentaTxt').textContent = "¡Es hoy! A disfrutar"; return }
+  $('d').textContent = Math.floor(ms/864e5);
+  $('h').textContent = Math.floor(ms/36e5)%24;
+  $('m').textContent = Math.floor(ms/6e4)%60;
+}
+tick(); setInterval(tick,30000);
+
+$('abrir').addEventListener('click', () => {
+  $('intro').classList.add('opening');
+  $('abrir').disabled = true;
+  setTimeout(() => $('intro').classList.add('gone'), 1100);
+  setTimeout(() => { $('reveal').classList.add('show'); window.scrollTo({top:0,behavior:'smooth'}) }, 1500);
+});
+</script>
+</body>
+</html>
